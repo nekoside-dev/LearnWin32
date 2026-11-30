@@ -2,8 +2,8 @@
 #define UNICODE
 #endif
 
-#include <iostream>
 #include <Windows.h>
+#include <iostream>
 
 static HWND g_HWND;
 
@@ -25,8 +25,10 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     wc.lpszClassName = L"MyClass";
     wc.lpfnWndProc = wndProc;
     RegisterClassW(&wc);
-    g_HWND = CreateWindowExW(0, L"MyClass", L"Hello Win32", WS_VISIBLE | WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, nullptr, nullptr, hInstance, nullptr);
-    HWND child = CreateWindowExW(0, L"MyClass", L"I am a child window", WS_OVERLAPPEDWINDOW | WS_VISIBLE, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, g_HWND, nullptr, hInstance, nullptr);
+    g_HWND = CreateWindowExW(0, L"MyClass", L"Hello Win32", WS_VISIBLE | WS_OVERLAPPEDWINDOW, CW_USEDEFAULT,
+                             CW_USEDEFAULT, 800, 600, nullptr, nullptr, hInstance, nullptr);
+    HWND child = CreateWindowExW(0, L"MyClass", L"I am a child window", WS_OVERLAPPEDWINDOW | WS_VISIBLE, CW_USEDEFAULT,
+                                 CW_USEDEFAULT, 800, 600, g_HWND, nullptr, hInstance, nullptr);
     MSG msg{};
     while (GetMessageW(&msg, nullptr, 0, 0)) {
         TranslateMessage(&msg);

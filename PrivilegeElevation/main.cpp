@@ -2,8 +2,8 @@
 #define UNICODE
 #endif
 
-#include <Windows.h>
 #include <ShlObj.h>
+#include <Windows.h>
 #include <iostream>
 
 static LRESULT CALLBACK WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
@@ -22,7 +22,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR pCmdLin
     wc.lpfnWndProc = WndProc;
     wc.lpszClassName = L"MyClass";
     RegisterClassW(&wc);
-    HWND hwnd = CreateWindowExW(0, L"MyClass", L"Hi", WS_OVERLAPPEDWINDOW | WS_VISIBLE, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, nullptr, nullptr, hInstance, nullptr);
+    HWND hwnd = CreateWindowExW(0, L"MyClass", L"Hi", WS_OVERLAPPEDWINDOW | WS_VISIBLE, CW_USEDEFAULT, CW_USEDEFAULT,
+                                800, 600, nullptr, nullptr, hInstance, nullptr);
 
     if (!IsUserAnAdmin()) {
         MessageBoxW(hwnd, L"Current: Non-Admin", L"INFO", MB_OK);

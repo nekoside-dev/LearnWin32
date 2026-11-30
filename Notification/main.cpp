@@ -3,8 +3,8 @@
 #endif
 
 #include <iostream>
-#include <windows.h>
 #include <shellapi.h>
+#include <windows.h>
 
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nShowCmd) {
     HWND hwnd = CreateWindowExW(0, L"STATIC", L"", 0, 0, 0, 0, 0, nullptr, nullptr, hInstance, nullptr);

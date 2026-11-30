@@ -2,8 +2,8 @@
 #define UNICODE
 #endif
 
-#include <iostream>
 #include <Windows.h>
+#include <iostream>
 
 static LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM uParam, LPARAM lParam) {
     switch (uMsg) {
@@ -22,7 +22,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     wc.lpfnWndProc = WindowProc;
     wc.lpszClassName = L"myClass";
     RegisterClass(&wc);
-    HWND hwnd = CreateWindow(L"myClass", L"Hello Win32", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, nullptr, nullptr, hInstance, nullptr);
+    HWND hwnd = CreateWindow(L"myClass", L"Hello Win32", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600,
+                             nullptr, nullptr, hInstance, nullptr);
     if (hwnd == nullptr) {
         return -1;
     }

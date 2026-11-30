@@ -21,7 +21,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     wc.lpfnWndProc = WndProc;
     wc.lpszClassName = L"MyClass";
     RegisterClassW(&wc);
-    HWND hwnd = CreateWindowExW(0, L"MyClass", L"Hello WIN32", WS_OVERLAPPEDWINDOW | WS_VISIBLE, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, nullptr, nullptr, hInstance, nullptr);
+    HWND hwnd = CreateWindowExW(0, L"MyClass", L"Hello WIN32", WS_OVERLAPPEDWINDOW | WS_VISIBLE, CW_USEDEFAULT,
+                                CW_USEDEFAULT, 800, 600, nullptr, nullptr, hInstance, nullptr);
 
     std::cout << "\33[34m[PID]\33[0m Current process: " << GetCurrentProcessId() << std::endl;
     STARTUPINFOW si{};

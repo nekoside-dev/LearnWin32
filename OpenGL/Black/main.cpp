@@ -2,9 +2,9 @@
 #define UNICODE
 #endif
 
-#include <iostream>
 #include <Windows.h>
 #include <glad/glad.h>
+#include <iostream>
 
 static LRESULT CALLBACK WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
     switch (uMsg) {
@@ -35,7 +35,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     wc.style = CS_OWNDC;
     RegisterClassW(&wc);
 
-    HWND hwnd = CreateWindowExW(0, L"MyClass", L"Hi", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, nullptr, nullptr, hInstance, nullptr);
+    HWND hwnd = CreateWindowExW(0, L"MyClass", L"Hi", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600,
+                                nullptr, nullptr, hInstance, nullptr);
     HDC hdc = GetDC(hwnd);
     PIXELFORMATDESCRIPTOR pfd = {};
     pfd.dwFlags = PFD_DOUBLEBUFFER;
