@@ -3,8 +3,6 @@
 #endif
 
 #include <Windows.h>
-#include <chrono>
-#include <cmath>
 #include <glad/glad.h>
 #include <iostream>
 
