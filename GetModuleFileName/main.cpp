@@ -3,7 +3,6 @@
 #endif
 
 #include <Windows.h>
-#include <iostream>
 
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nShowCmd) {
     HMODULE hModule = GetModuleHandleW(nullptr);
@@ -12,6 +11,6 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     }
     wchar_t path[256]{};
     GetModuleFileNameW(hModule, path, 256);
-    std::wcout << path << std::endl;
+    MessageBoxW(nullptr, path, L"GetModuleFileName", MB_OK);
     return 0;
 }
