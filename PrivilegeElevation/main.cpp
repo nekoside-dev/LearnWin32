@@ -2,8 +2,8 @@
 #define UNICODE
 #endif
 
-#include <ShlObj.h>
 #include <Windows.h>
+#include <ShlObj.h>
 #include <iostream>
 
 static LRESULT CALLBACK WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
